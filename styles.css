@@ -1,0 +1,111 @@
+.input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  background: white;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.pro-locked > *:not(.allow-free) {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.pro-unlocked .pro-locked > * {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+#invoicePreview {
+  min-height: 600px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.invoice-watermark {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+}
+
+.tmpl-modern .inv-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 1.5rem; border-bottom: 3px solid var(--accent, #6366f1); }
+.tmpl-modern .inv-title { font-size: 2rem; font-weight: 800; color: var(--accent, #6366f1); }
+
+.tmpl-classic .inv-header { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid #475569; }
+.tmpl-classic .inv-title { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+
+.tmpl-minimal .inv-header { padding-bottom: 1rem; }
+.tmpl-minimal .inv-title { font-size: 1.5rem; font-weight: 300; color: #64748b; }
+
+.tmpl-bold .inv-header { background: var(--accent, #6366f1); color: white; padding: 1.5rem; margin: -2rem -2rem 1.5rem; }
+.tmpl-bold .inv-title { font-size: 2.25rem; font-weight: 900; }
+
+.item-row {
+  display: grid;
+  grid-template-columns: 2.5fr 0.7fr 1fr 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.item-row input { padding: 0.5rem 0.6rem; font-size: 0.875rem; }
+.item-remove {
+  color: #ef4444;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  min-width: 32px;
+  text-align: center;
+  user-select: none;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 640px) {
+  .item-row {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "desc desc"
+      "qty price"
+      "total remove";
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    background: #f8fafc;
+  }
+  .item-row > :nth-child(1) { grid-area: desc; }
+  .item-row > :nth-child(2) { grid-area: qty; }
+  .item-row > :nth-child(2)::before { content: "Qté: "; color: #64748b; font-size: 0.7rem; }
+  .item-row > :nth-child(3) { grid-area: price; }
+  .item-row > :nth-child(4) { grid-area: total; font-size: 1rem; text-align: left; }
+  .item-row > :nth-child(5) { grid-area: remove; justify-self: end; font-size: 1.75rem; }
+
+  .input { padding: 0.625rem 0.75rem; font-size: 1rem; } /* 16px évite le zoom iOS */
+
+  #invoicePreview { padding: 1.25rem; min-height: 400px; font-size: 0.75rem; }
+  .tmpl-bold .inv-header { margin: -1.25rem -1.25rem 1rem; padding: 1rem; }
+  .tmpl-modern .inv-title, .tmpl-bold .inv-title { font-size: 1.5rem; }
+
+  header nav { gap: 0.5rem; }
+  header nav button, header nav a { font-size: 0.8rem; padding: 0.4rem 0.6rem; }
+
+  .hide-mobile { display: none; }
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.history-item:hover { background: #f8fafc; }
